@@ -4,13 +4,22 @@ async function renderBooks(filter) {
    const booksWrapper = document.querySelector(".books");
 const books = getBooks();
 
-const booksHtml = books.map((book) =>{ 
+
+if ( filter === "Low_to_High"){
+
+ books.sort((a, b) => a.originalPrice - b.originalPrice);
+}
+else if (filter === "High_to_Low")
+{
+  books.sort((a, b) => b.originalPrice - a.originalPrice);
+}
+  const booksHtml = books.map((book) =>{ 
    return <div class="book">
               <figure class="book__img--wrapper">
-                <img class="book__img" src="${books[0].url}" alt=""></img>
+                <img class="book__img" src="${book.url}" alt=""></img>
               </figure>
               <div class="book__title">
-                ${books[0].title}
+                ${book.title}
               </div>
               <div class="book__ratings">
                 <i class="fas fa-star"></i>
@@ -20,19 +29,27 @@ const booksHtml = books.map((book) =>{
                 <i class="fas fa-star-half-alt"></i>
               </div>
               <div class="book__price">
-                <span class="book__price--normal">$${books[0].originalPrice}</span>${books[0].salePrice}
+                <span>$${book.originalPrice.toFixed(2)}</span>
               </div>
             </div>;
  
-});
+})
 
-   //booksWrapper.innerHTML =;
+.join("");
+
+booksWrapper.innerHTML = booksHtml;
 
    }
+
+   function filterBooks(event){
+  renderBooks(event.target.value);
+   }
             
-            setTimeout(() => {
-              renderBooks()
-             });
+  setTimeout(() => {
+  renderBooks();
+  });
+
+
   booksWrapper.classList += ' books__loading'
 
   if (!books) {
@@ -74,7 +91,7 @@ const booksHtml = books.map((book) =>{
     })
     .join("");
 
-  booksWrapper.innerHTML = booksHtml;
+  booksWrapper.innerHTML = booksHtml;{
 }
 
 function priceHTML(originalPrice, salePrice) {
@@ -104,6 +121,8 @@ function filterBooks(event) {
 setTimeout(() => {
   renderBooks();
 });
+
+
 
 
 
