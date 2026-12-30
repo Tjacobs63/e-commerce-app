@@ -35,6 +35,7 @@ async function renderBooks(filter) {
       <div class="book__title">
         ${book.title}
       </div>
+
       <div class="book__ratings">
         ${ratingsHTML(book.rating)}
       </div>
@@ -71,6 +72,7 @@ function ratingsHTML(rating) {
 
 function filterBooks(event) {
   renderBooks(event.target.value);
+ 
 }
 
 setTimeout(() => {
