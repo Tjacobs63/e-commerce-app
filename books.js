@@ -3,7 +3,7 @@ let books;
 async function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
 
-  booksWrapper.classList.add("books__loading");
+  booksWrapper.classList += ' books__loading';
 
   if (!books) {
     books = await getBooks();
@@ -40,6 +40,8 @@ async function renderBooks(filter) {
         ${ratingsHTML(book.rating)}
       </div>
       <div class="book__price">
+     
+              
         ${priceHTML(book.originalPrice, book.salePrice)}
       </div>
     </div>`;
@@ -47,7 +49,6 @@ async function renderBooks(filter) {
 
   booksWrapper.innerHTML = booksHtml;
 }
-
 
 
 function priceHTML(originalPrice, salePrice) {
@@ -83,9 +84,9 @@ setTimeout(() => {
 
 
 
-
-
 // FAKE DATA
+
+
 function getBooks() {
   return new Promise((resolve) => {
     setTimeout(() => {
